@@ -13,9 +13,10 @@ export const bilingualModel = join(voiceHome, modelName)
 export const englishModelName = 'sherpa-onnx-streaming-zipformer-en-2023-06-26'
 export const englishModelSha256 = '639e25b578e9e997131402199419c13a941f8e4e198e2da1ce57dbf5cf401282'
 export const englishModel = join(voiceHome, englishModelName)
-export const defaultModel = existsSync(englishModel) ? englishModel : bilingualModel
+// Resolved on every call so a model installed while the app runs is picked up.
+export const installedModel = () => (existsSync(englishModel) ? englishModel : bilingualModel)
 
-export function modelFiles(dir = defaultModel) {
+export function modelFiles(dir = installedModel()) {
   if (!existsSync(dir)) return
   const names = readdirSync(dir)
   const files = { tokens: join(dir, 'tokens.txt') }

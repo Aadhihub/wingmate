@@ -14,9 +14,10 @@ import {
   voiceHome,
 } from '../desktop/speech.mjs'
 
-// `--en` installs the English-only model (better English accuracy, about 300 MB).
-const english = process.argv.includes('--en')
-const args = process.argv.slice(2).filter((a) => a !== '--en')
+// English-only is the default (better English accuracy, about 300 MB).
+// `--bilingual` installs the Mandarin and English model instead.
+const english = !process.argv.includes('--bilingual')
+const args = process.argv.slice(2).filter((a) => a !== '--bilingual' && a !== '--en')
 const name = english ? englishModelName : modelName
 const sha256 = english ? englishModelSha256 : modelSha256
 const defaultModel = english ? englishModel : bilingualModel
