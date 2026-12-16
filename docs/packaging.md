@@ -2,7 +2,7 @@
 
 ## Install Wingmate 0.4.0
 
-Choose a file and its matching checksum under **Assets** on [GitHub Releases](https://github.com/Valen-Team/open-skydive/releases). Check that the release is **v0.4.0**, especially for the portable Linux archive, which has no version in its name. The desktop packages include Electron, the native input driver and the speech recognition runtime. The practice canvas works offline with typed instructions. You can try it without an account, microphone, speech model or separate Node.js installation.
+Choose a file and its matching checksum under **Assets** on [GitHub Releases](https://github.com/Aadhihub/wingmate/releases). Check that the release is **v0.4.0**, especially for the portable Linux archive, which has no version in its name. The desktop packages include Electron, the native input driver and the speech recognition runtime. The practice canvas works offline with typed instructions. You can try it without an account, microphone, speech model or separate Node.js installation.
 
 | System | Download | Install and launch |
 | --- | --- | --- |

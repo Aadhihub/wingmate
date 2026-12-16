@@ -6,18 +6,16 @@
 </p>
 
 <p align="center">
-  <a href="https://huggingface.co/spaces/Valen-Team/Open-Skydive"><img src="https://img.shields.io/badge/HF_Space-Open_Skydive-FFD21E?style=flat&amp;logo=huggingface&amp;logoColor=white&amp;labelColor=1E232C" alt="Hugging Face Space: Wingmate"></a>
-  <a href="https://valen-team.github.io/open-skydive/demo/"><img src="https://img.shields.io/badge/Online_Demo-Try_in_Browser-00866F?style=flat&amp;labelColor=1E232C" alt="Try online in browser"></a>
-  <a href="https://github.com/Valen-Team/open-skydive/releases/latest"><img src="https://img.shields.io/github/v/release/Valen-Team/open-skydive?style=flat&amp;color=3964FE&amp;labelColor=1E232C" alt="Latest release"></a>
+  <a href="https://github.com/Aadhihub/wingmate/releases/latest"><img src="https://img.shields.io/github/v/release/Aadhihub/wingmate?style=flat&amp;color=3964FE&amp;labelColor=1E232C" alt="Latest release"></a>
   <a href="#download"><img src="https://img.shields.io/badge/Platforms-macOS%20%7C%20Windows%20%7C%20Linux-3964FE?style=flat&amp;labelColor=1E232C" alt="macOS, Windows and Linux"></a>
   <a href="#mcp"><img src="https://img.shields.io/badge/MCP-Claude_Code%20%7C%20Codex%20%7C%20Cursor-3964FE?style=flat&amp;labelColor=1E232C" alt="MCP server for Claude Code, Codex and Cursor"></a>
-  <a href="https://github.com/Valen-Team/open-skydive/actions/workflows/ci.yml"><img src="https://github.com/Valen-Team/open-skydive/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/Aadhihub/wingmate/actions/workflows/ci.yml"><img src="https://github.com/Aadhihub/wingmate/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-555555?style=flat&amp;labelColor=1E232C" alt="Apache 2.0"></a>
 </p>
 
 <p align="center"><strong>Control your desktop as you speak.</strong><br>Wingmate is an open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Speech recognition runs locally in Mandarin and English. A vision model locates controls, and you approve desktop clicks.</p>
 
-<p align="center"><b>English</b> · <a href="README.zh-CN.md">简体中文</a> &nbsp; · &nbsp; <a href="https://huggingface.co/spaces/Valen-Team/Open-Skydive"><b>HF Space</b></a> · <a href="https://valen-team.github.io/open-skydive/demo/"><b>Try online</b></a> · <a href="#comparison">Comparison</a> · <a href="#download">Install</a> · <a href="#configure">Configure</a> · <a href="#mcp">MCP</a> · <a href="#first-run">Quick start</a> · <a href="docs/getting-started.md">Setup guide</a> · <a href="#privacy">Models &amp; privacy</a> · <a href="https://valen-team.github.io/open-skydive/">Docs</a></p>
+<p align="center"><b>English</b> · <a href="README.zh-CN.md">简体中文</a> &nbsp; · &nbsp; <a href="#comparison">Comparison</a> · <a href="#download">Install</a> · <a href="#configure">Configure</a> · <a href="#mcp">MCP</a> · <a href="#first-run">Quick start</a> · <a href="docs/getting-started.md">Setup guide</a> · <a href="#privacy">Models &amp; privacy</a></p>
 
 <p align="center">
   <a href="docs/media/voice-takeover.mp4?raw=true"><img src="docs/media/voice-takeover.gif" width="720" alt="A spoken request selects the morning slot after approval. A pointer click pauses the save when registration reaches 18."></a>
@@ -164,7 +162,7 @@ Keep keys out of version control. The app's own saved connection is stored encry
 
 [Watch one sentence change the poster · 13 s](docs/moon-beat/one-sentence.mp4?raw=true) · [DeepSeek in an external editor · 8.7 s](docs/moon-beat/vision-date.mp4?raw=true) · [Download the editable poster](docs/moon-beat/one-sentence.excalidraw)
 
-- **Make the show poster (zero download).** Open the **[online interactive canvas](https://valen-team.github.io/open-skydive/demo/)** directly in your browser (or open the app / downloaded [single-file canvas](docs/wingmate.html)) and select **♫ Moon Beat → Poster**. Enter `Make the poster butter yellow, move the date to August 24, and put the sticker on the record`. Check **08.24**, then click **Export**. Try Music and Seats too — no account, key or desktop permissions required.
+- **Make the show poster (zero download).** Open the **[online interactive canvas](docs/wingmate.html)** directly in your browser (or open the app / downloaded [single-file canvas](docs/wingmate.html)) and select **♫ Moon Beat → Poster**. Enter `Make the poster butter yellow, move the date to August 24, and put the sticker on the record`. Check **08.24**, then click **Export**. Try Music and Seats too — no account, key or desktop permissions required.
 - **Point something out.** In the desktop app, choose **Annotate desktop**, select part of your primary display and confirm **Guide only**. Try `mark 500,500 Center` to circle the middle of the selection.
 - **Control a browser.** Open the [illustrated field guide from the recording](docs/field-guide.html) in your browser. Choose **Control desktop** with **Local commands** and turn off **Guide only**. Try `find then type "Sunset Ridge"`. Review the shortcut and text separately. The clip’s final `circle "17:40"` also needs **Find labels with local OCR** and Tesseract.
 
@@ -321,7 +319,7 @@ Expand the task summary for elapsed time, action counts and provider-reported to
 Use a graphical desktop, Node.js 22.12+ and npm. Keep optional platform dependencies enabled.
 
 ```sh
-git clone https://github.com/Valen-Team/open-skydive.git
+git clone https://github.com/Aadhihub/wingmate.git
 cd wingmate
 npm ci
 npx install-electron
@@ -350,7 +348,7 @@ The [session controller](src/session.mjs) rejects stale approvals and limits mod
 
 </details>
 
-[Earlier demos](https://github.com/Valen-Team/open-skydive/releases/tag/v0.2.0) · [Original benchmark](docs/benchmark.md)
+[Original benchmark](docs/benchmark.md)
 
 Wingmate is an independent implementation inspired by [OpenAI Skydive](https://openai.com/index/meet-skydive/). It has no affiliation with OpenAI. We used [REA](https://github.com/morluto/rea) to inspect public artifacts. [Evidence and limits](docs/observations.md)
 

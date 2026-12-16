@@ -6,18 +6,16 @@
 </p>
 
 <p align="center">
-  <a href="https://huggingface.co/spaces/Valen-Team/Open-Skydive?lang=zh"><img src="https://img.shields.io/badge/HF_Space-Open_Skydive-FFD21E?style=flat&amp;logo=huggingface&amp;logoColor=white&amp;labelColor=1E232C" alt="Hugging Face Space: Wingmate"></a>
-  <a href="https://valen-team.github.io/open-skydive/demo/"><img src="https://img.shields.io/badge/在线试玩-零下载打开-00866F?style=flat&amp;labelColor=1E232C" alt="零下载一键在线试玩"></a>
-  <a href="https://github.com/Valen-Team/open-skydive/releases/latest"><img src="https://img.shields.io/github/v/release/Valen-Team/open-skydive?style=flat&amp;color=3964FE&amp;labelColor=1E232C" alt="最新版本"></a>
+  <a href="https://github.com/Aadhihub/wingmate/releases/latest"><img src="https://img.shields.io/github/v/release/Aadhihub/wingmate?style=flat&amp;color=3964FE&amp;labelColor=1E232C" alt="最新版本"></a>
   <a href="#download"><img src="https://img.shields.io/badge/Platforms-macOS%20%7C%20Windows%20%7C%20Linux-3964FE?style=flat&amp;labelColor=1E232C" alt="macOS、Windows、Linux"></a>
   <a href="#mcp"><img src="https://img.shields.io/badge/MCP-Claude_Code%20%7C%20Codex%20%7C%20Cursor-3964FE?style=flat&amp;labelColor=1E232C" alt="支持 Claude Code、Codex、Cursor 的 MCP 服务"></a>
-  <a href="https://github.com/Valen-Team/open-skydive/actions/workflows/ci.yml"><img src="https://github.com/Valen-Team/open-skydive/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/Aadhihub/wingmate/actions/workflows/ci.yml"><img src="https://github.com/Aadhihub/wingmate/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-555555?style=flat&amp;labelColor=1E232C" alt="Apache 2.0"></a>
 </p>
 
 <p align="center"><strong>边说边操作，随时接管桌面。</strong><br>Wingmate 是 OpenAI Skydive 的跨平台开源替代方案，支持 macOS、Windows 和 Linux。中英文语音在本机识别，视觉模型定位控件，桌面点击由你确认。</p>
 
-<p align="center"><a href="README.md">English</a> · <b>简体中文</b> &nbsp; · &nbsp; <a href="https://huggingface.co/spaces/Valen-Team/Open-Skydive?lang=zh"><b>HF Space</b></a> · <a href="https://valen-team.github.io/open-skydive/demo/"><b>在线试玩</b></a> · <a href="#comparison">特性对比</a> · <a href="#download">下载</a> · <a href="#mcp">MCP 接入</a> · <a href="#first-run">快速上手</a> · <a href="docs/getting-started.zh-CN.md">安装后指南</a> · <a href="#privacy">模型与隐私</a> · <a href="https://valen-team.github.io/zh-Hans/open-skydive/">文档</a></p>
+<p align="center"><a href="README.md">English</a> · <b>简体中文</b> &nbsp; · &nbsp; <a href="#comparison">特性对比</a> · <a href="#download">安装</a> · <a href="#mcp">MCP 接入</a> · <a href="#first-run">快速上手</a> · <a href="docs/getting-started.zh-CN.md">安装后指南</a> · <a href="#privacy">模型与隐私</a></p>
 
 <p align="center">
   <a href="docs/media/voice-takeover.mp4?raw=true"><img src="docs/media/voice-takeover.gif" width="720" alt="语音选中上午场，确认点击。报名人数增至 18 人，鼠标接管并暂停保存。"></a>
@@ -49,21 +47,18 @@
 
 <a id="download"></a>
 
-## 下载
+## 安装
 
-**体验新版单脑和双脑，请[从当前源码启动](#build)。** 下方已发布的安装包尚未包含新的启动页和执行模式。
+### Windows（x64）
 
-**v0.4.0** 内置「夜航现场」、语音包安装引导和模型连接测试。按系统和芯片架构选择安装包，再从[发布页](https://github.com/Valen-Team/open-skydive/releases)下载对应的 `.sha256` 文件核验。
+1. 取得 `Wingmate-0.4.0-windows-x64.exe`，也可按 [从源码运行和构建](#build) 自行构建。
+2. 运行安装程序。安装包未签名，SmartScreen 会提示「Windows 已保护你的电脑」，请选择 **更多信息 → 仍要运行**。无需管理员权限。
+3. 应用安装到 `%LOCALAPPDATA%\Programs\Wingmate`，并在「开始」菜单创建 **Wingmate** 文件夹：**Wingmate**、**Install offline speech**（安装离线语音包）和 **Uninstall**（卸载）。
+4. 首次启动后，在启动页输入模型 API Key（默认 DeepSeek；其他服务商请先打开 **更多设置 → 模型连接**），点击 **下载语音包** 即可使用本地中英文语音识别。详见 [安装与配置说明](README.md#configure) 和 [打包说明](docs/packaging.md)。
 
-| 平台 | 下载 v0.4.0 | 安装和验证范围 |
-| --- | --- | --- |
-| macOS · Apple 芯片 | [DMG](https://github.com/Valen-Team/open-skydive/releases/download/v0.4.0/Open-Skydive-0.4.0-mac-arm64.dmg) · [PKG](https://github.com/Valen-Team/open-skydive/releases/download/v0.4.0/Open-Skydive-0.4.0-mac-arm64.pkg) | 将应用拖入「应用程序」或运行安装器，任选一种。应用只有临时签名，未经 Apple 公证。 |
-| Windows · x64 | [EXE](https://github.com/Valen-Team/open-skydive/releases/download/v0.4.0/Open-Skydive-0.4.0-windows-x64.exe) | 安装到当前用户目录。未签名，已核对安装包内容和 x64 组件，尚未在 Windows 实机运行。 |
-| Linux · x64 | [Debian / Ubuntu](https://github.com/Valen-Team/open-skydive/releases/download/v0.4.0/open-skydive_0.4.0_amd64.deb) · [便携版](https://github.com/Valen-Team/open-skydive/releases/download/v0.4.0/open-skydive-linux-x64.tar.gz) | 未签名。控制桌面需要 X11。Wayland 下可以使用练习画布。 |
+### macOS 与 Linux
 
-[SHA-256 校验和](https://github.com/Valen-Team/open-skydive/releases/download/v0.4.0/SHA256SUMS.txt) · [安装、权限与校验](docs/packaging.md) · [从源码运行](#build)
-
-我们从 Mac PKG 和两种 Linux 包中解出了应用，验证了首次设置、练习画布和桌面标注。Linux 测试在隔离的 X11 桌面进行。Mac 和 Windows 的桌面控制仍属实验功能。若系统拦截下载或启动，请保留安全设置。
+macOS（Apple 芯片）和 Linux 的安装包构建方法见 [打包说明](docs/packaging.md)。Mac 和 Windows 的桌面控制仍属实验功能，Linux 控制桌面需要 X11。
 
 <a id="first-run"></a>
 
@@ -79,7 +74,7 @@
 
 [▶ 一句话改好海报 · 13 秒原速实录](docs/moon-beat/one-sentence.mp4?raw=true) · [DeepSeek 在外部编辑器改日期 · 8.7 秒](docs/moon-beat/vision-date.mp4?raw=true) · [下载可编辑的 Excalidraw 海报](docs/moon-beat/one-sentence.excalidraw)
 
-- **零下载改一张演出海报。** 直接打开 **[在线交互画布](https://valen-team.github.io/open-skydive/demo/)**（或在应用 / 下载的[单文件练习画布](docs/wingmate.html)里），点 **♫ 夜航现场 → 海报**。输入 `把底色换成奶油黄，日期改到8月24日，把贴纸贴到唱片上`，核对 **08.24** 后点 **导出**。还可以试试编曲和选座——无需账号、密钥或桌面权限。
+- **零下载改一张演出海报。** 直接打开 **[在线交互画布](docs/wingmate.html)**（或在应用 / 下载的[单文件练习画布](docs/wingmate.html)里），点 **♫ 夜航现场 → 海报**。输入 `把底色换成奶油黄，日期改到8月24日，把贴纸贴到唱片上`，核对 **08.24** 后点 **导出**。还可以试试编曲和选座——无需账号、密钥或桌面权限。
 - **标注自己的窗口。** 在桌面版点 **试试桌面标注**，框选主屏上的工作区，确认「只标注，不操作」已开启。试试 `圈出 500,500 中心`。这一步只画圈。
 - **试着操作。** 在浏览器打开[演示中的徒步手册](docs/field-guide-zh.html)，点 **控制电脑**，使用「本地指令」并关闭只标注。输入 `查找，然后输入“日落山脊”`，按提示分别核对查找快捷键和输入内容。演示中的 `圈出“17:40”` 还需开启「本地文字定位」并安装 Tesseract。
 
@@ -232,7 +227,7 @@ Codex、Cursor 配置与本机回环桥接（`SKYDIVE_MCP_PORT` / `SKYDIVE_MCP_T
 需要图形桌面、Node.js 22.12 以上版本和 npm。请保留 npm 的可选平台依赖。
 
 ```sh
-git clone https://github.com/Valen-Team/open-skydive.git
+git clone https://github.com/Aadhihub/wingmate.git
 cd wingmate
 npm ci
 npx install-electron
@@ -261,7 +256,7 @@ npm start
 
 </details>
 
-[旧版演示](https://github.com/Valen-Team/open-skydive/releases/tag/v0.2.0) · [早期测速](docs/benchmark.md)
+[早期测速](docs/benchmark.md)
 
 本项目参考 [OpenAI Skydive 的公开行为](https://openai.com/index/meet-skydive/)，使用 [REA](https://github.com/morluto/rea) 检查公开文件后独立实现，与 OpenAI 无隶属关系。[分析证据与实现边界](docs/observations.md)
 
