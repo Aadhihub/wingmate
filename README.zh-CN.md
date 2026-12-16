@@ -275,26 +275,3 @@ Wingmate 是 [Valen Team · 万澜](https://github.com/Valen-Team)的开源项�
 ## 许可证
 
 Wingmate 采用 [Apache License 2.0](LICENSE)。安装包中的第三方组件保留各自的许可证。
-
-## 社区交流
-
-### 加入微信群
-
-欢迎扫码加入 **Wingmate 交流群**！分享你用语音完成的桌面操作、交流使用技巧，或告诉我们你希望下一个版本支持什么。
-
-<p align="center">
-  <a href="docs/media/wechat-group.png"><img src="docs/media/wechat-group-compact.svg" width="172" height="172" alt="用微信扫码加入 Wingmate 交流群"></a>
-  <br><sub>请在 2026 年 12 月 22 日前扫码。若已过期，欢迎在 <a href="https://github.com/Valen-Team/open-skydive/issues">Issues</a> 留言提醒我们更新。</sub>
-</p>
-
-### 贡献者
-
-感谢每一位为 Wingmate 编写代码、完善文档和测试桌面操作的朋友！[查看全部贡献者](https://github.com/Valen-Team/open-skydive/graphs/contributors)
-
-<table>
-  <tr>
-    <td align="center"><a href="https://github.com/Liuziyu77"><img src="https://github.com/Liuziyu77.png?size=128" width="64" height="64" alt="Liuziyu77"><br><sub><b>Liuziyu77</b></sub></a></td>
-    <td align="center"><a href="https://github.com/SYuan03"><img src="https://github.com/SYuan03.png?size=128" width="64" height="64" alt="SYuan03"><br><sub><b>SYuan03</b></sub></a></td>
-    <td align="center"><a href="https://github.com/yuhangzang"><img src="https://github.com/yuhangzang.png?size=128" width="64" height="64" alt="yuhangzang"><br><sub><b>yuhangzang</b></sub></a></td>
-  </tr>
-</table>

@@ -364,26 +364,3 @@ Wingmate is an independent implementation inspired by [OpenAI Skydive](https://o
 ## License
 
 Wingmate is licensed under the [Apache License 2.0](LICENSE). Bundled dependencies retain their own licenses.
-
-## Community
-
-### Join the WeChat group
-
-Scan the code to join the **Wingmate WeChat group**. Share a desktop task you completed by voice, trade tips or tell us what you’d like to see next.
-
-<p align="center">
-  <a href="docs/media/wechat-group.png"><img src="docs/media/wechat-group-compact.svg" width="172" height="172" alt="Scan with WeChat to join the Wingmate group"></a>
-  <br><sub>Scan before December 22, 2026. If the code has expired, please let us know in <a href="https://github.com/Valen-Team/open-skydive/issues">Issues</a>.</sub>
-</p>
-
-### Contributors
-
-Thanks to everyone who writes code, improves the docs and tests desktop workflows. [View all contributors](https://github.com/Valen-Team/open-skydive/graphs/contributors)
-
-<table>
-  <tr>
-    <td align="center"><a href="https://github.com/Liuziyu77"><img src="https://github.com/Liuziyu77.png?size=128" width="64" height="64" alt="Liuziyu77"><br><sub><b>Liuziyu77</b></sub></a></td>
-    <td align="center"><a href="https://github.com/SYuan03"><img src="https://github.com/SYuan03.png?size=128" width="64" height="64" alt="SYuan03"><br><sub><b>SYuan03</b></sub></a></td>
-    <td align="center"><a href="https://github.com/yuhangzang"><img src="https://github.com/yuhangzang.png?size=128" width="64" height="64" alt="yuhangzang"><br><sub><b>yuhangzang</b></sub></a></td>
-  </tr>
-</table>
