@@ -1,6 +1,6 @@
 // Usage: node tools/build-installers.mjs darwin-arm64|win32-x64|linux-x64 electron.zip [--check]
-import { execFileSync } from "node:child_process";
-import * as ResEdit from "resedit";
+import { execFileSync } from 'node:child_process'
+import * as ResEdit from 'resedit'
 import {
   accessSync,
   readFileSync,
@@ -15,88 +15,70 @@ import {
   symlinkSync,
   unlinkSync,
   writeFileSync,
-} from "node:fs";
-import { dirname, join, resolve } from "node:path";
-import { tmpdir } from "node:os";
-import {
-  root,
-  manifest,
-  sha256,
-  stageApp,
-  verifyElectron,
-} from "./stage-app.mjs";
+} from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
+import { tmpdir } from 'node:os'
+import { root, manifest, sha256, stageApp, verifyElectron } from './stage-app.mjs'
 
-const [target, input, flag] = process.argv.slice(2);
-const mac = target === "darwin-arm64";
-const win = target === "win32-x64";
-if (
-  (!mac && !win && target !== "linux-x64") ||
-  !input ||
-  (flag && flag !== "--check")
-)
-  throw Error(
-    "Expected darwin-arm64, win32-x64 or linux-x64 and a path to the official Electron ZIP",
-  );
-if (mac ? process.platform !== "darwin" : process.platform !== "linux")
-  throw Error("Run Mac builds on macOS and Windows/Linux builds on Linux");
-const zip = resolve(input);
-const { version } = manifest;
-const base = "Wingmate-" + version;
-const icon = join(
-  root,
-  "assets",
-  mac ? "icon.icns" : win ? "icon.ico" : "icon.png",
-);
-const out = join(root, "out");
-const id = "org.valenteam.wingmate";
-const exec = (binary, args, options = {}) =>
-  execFileSync(binary, args, { stdio: "inherit", ...options });
+const [target, input, flag] = process.argv.slice(2)
+const mac = target === 'darwin-arm64'
+const win = target === 'win32-x64'
+if ((!mac && !win && target !== 'linux-x64') || !input || (flag && flag !== '--check'))
+  throw Error('Expected darwin-arm64, win32-x64 or linux-x64 and a path to the official Electron ZIP')
+if (mac ? process.platform !== 'darwin' : process.platform !== 'linux')
+  throw Error('Run Mac builds on macOS and Windows/Linux builds on Linux')
+const zip = resolve(input)
+const { version } = manifest
+const base = 'Wingmate-' + version
+const icon = join(root, 'assets', mac ? 'icon.icns' : win ? 'icon.ico' : 'icon.png')
+const out = join(root, 'out')
+const id = 'aadhihub.wingmate'
+const exec = (binary, args, options = {}) => execFileSync(binary, args, { stdio: 'inherit', ...options })
 const write = (file, contents, mode = 0o644) => {
-  mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, contents, { mode });
-};
+  mkdirSync(dirname(file), { recursive: true })
+  writeFileSync(file, contents, { mode })
+}
 const copy = (src, file) => {
-  mkdirSync(dirname(file), { recursive: true });
-  copyFileSync(src, file);
-};
+  mkdirSync(dirname(file), { recursive: true })
+  copyFileSync(src, file)
+}
 const tools = mac
-  ? ["ditto", "plutil", "codesign", "pkgbuild"]
+  ? ['ditto', 'plutil', 'codesign', 'pkgbuild']
   : win
-    ? ["unzip", "makensis"]
-    : ["unzip", "dpkg-deb"];
+    ? ['unzip', 'makensis']
+    : ['unzip', 'dpkg-deb']
 for (const command of tools) {
   if (
-    !process.env.PATH.split(":").some((dir) => {
+    !process.env.PATH.split(':').some((dir) => {
       try {
-        accessSync(join(dir, command), constants.X_OK);
-        return true;
+        accessSync(join(dir, command), constants.X_OK)
+        return true
       } catch {
-        return false;
+        return false
       }
     })
   )
-    throw Error("Missing tool: " + command);
+    throw Error('Missing tool: ' + command)
 }
-await verifyElectron(target, zip);
-accessSync(icon);
-if (win) accessSync(join(root, "tools/windows.nsi"));
-stageApp(target);
-console.log("Verified runtime ZIP and checked build inputs for " + target);
+await verifyElectron(target, zip)
+accessSync(icon)
+if (win) accessSync(join(root, 'tools/windows.nsi'))
+stageApp(target)
+console.log('Verified runtime ZIP and checked build inputs for ' + target)
 
 async function deliver(src, name) {
-  const digest = await sha256(src);
-  const path = join(out, name);
+  const digest = await sha256(src)
+  const path = join(out, name)
   // Build and hash before replacing a previous installer.
-  const temp = mkdtempSync(join(out, ".deliver-"));
+  const temp = mkdtempSync(join(out, '.deliver-'))
   try {
-    copyFileSync(src, join(temp, name));
-    write(join(temp, name + ".sha256"), digest + "  " + name + "\n");
-    for (const suffix of ["", ".sha256"])
-      renameSync(join(temp, name + suffix), path + suffix);
+    copyFileSync(src, join(temp, name))
+    write(join(temp, name + '.sha256'), digest + '  ' + name + '\n')
+    for (const suffix of ['', '.sha256']) renameSync(join(temp, name + suffix), path + suffix)
   } finally {
-    rmSync(temp, { recursive: true, force: true });
+    rmSync(temp, { recursive: true, force: true })
   }
-  console.log(digest + "  " + name);
+  console.log(digest + '  ' + name)
 }
 
 function smoke(executable, app) {
@@ -104,296 +86,270 @@ function smoke(executable, app) {
     PATH: process.env.PATH,
     HOME: process.env.HOME,
     LD_LIBRARY_PATH: process.env.LD_LIBRARY_PATH,
-    ELECTRON_RUN_AS_NODE: "1",
-  };
+    ELECTRON_RUN_AS_NODE: '1',
+  }
   exec(
     executable,
     [
-      "--input-type=module",
-      "-e",
+      '--input-type=module',
+      '-e',
       [
         "import koffi from 'koffi'",
         "import {createRequire} from 'node:module'",
         "const {OnlineRecognizer}=createRequire(import.meta.url)('sherpa-onnx-node')",
         "if(![OnlineRecognizer,koffi.load].every(x=>typeof x==='function')) throw Error('Incomplete app runtime')",
-      ].join("\n"),
+      ].join('\n'),
     ],
     { cwd: app, env },
-  );
+  )
 }
 
 async function buildMac(dir) {
-  const extracted = join(dir, "electron");
-  const payload = join(dir, "payload");
-  const bundle = join(payload, "Wingmate.app");
-  const contents = join(bundle, "Contents");
-  const resources = join(contents, "Resources");
-  const app = join(resources, "app");
-  const plist = join(contents, "Info.plist");
-  mkdirSync(payload);
-  exec("ditto", ["-x", "-k", zip, extracted]);
-  renameSync(join(extracted, "Electron.app"), bundle);
-  for (const file of ["LICENSE", "LICENSES.chromium.html"])
-    copy(join(extracted, file), join(resources, file));
-  unlinkSync(join(resources, "default_app.asar"));
-  const files = stageApp(target, app);
-  copy(icon, join(resources, "electron.icns"));
+  const extracted = join(dir, 'electron')
+  const payload = join(dir, 'payload')
+  const bundle = join(payload, 'Wingmate.app')
+  const contents = join(bundle, 'Contents')
+  const resources = join(contents, 'Resources')
+  const app = join(resources, 'app')
+  const plist = join(contents, 'Info.plist')
+  mkdirSync(payload)
+  exec('ditto', ['-x', '-k', zip, extracted])
+  renameSync(join(extracted, 'Electron.app'), bundle)
+  for (const file of ['LICENSE', 'LICENSES.chromium.html']) copy(join(extracted, file), join(resources, file))
+  unlinkSync(join(resources, 'default_app.asar'))
+  const files = stageApp(target, app)
+  copy(icon, join(resources, 'electron.icns'))
   for (const [k, v] of Object.entries({
-    CFBundleName: "Wingmate",
-    CFBundleDisplayName: "Wingmate",
+    CFBundleName: 'Wingmate',
+    CFBundleDisplayName: 'Wingmate',
     CFBundleIdentifier: id,
     CFBundleShortVersionString: version,
     CFBundleVersion: version,
-    NSMicrophoneUsageDescription:
-      "Transcribe your spoken instructions when you turn on the microphone.",
+    NSMicrophoneUsageDescription: 'Transcribe your spoken instructions when you turn on the microphone.',
   }))
-    exec("plutil", ["-replace", k, "-string", v, plist]);
+    exec('plutil', ['-replace', k, '-string', v, plist])
   for (const key of [
-    "NSCameraUsageDescription",
-    "NSBluetoothAlwaysUsageDescription",
-    "NSBluetoothPeripheralUsageDescription",
-    "NSAudioCaptureUsageDescription",
+    'NSCameraUsageDescription',
+    'NSBluetoothAlwaysUsageDescription',
+    'NSBluetoothPeripheralUsageDescription',
+    'NSAudioCaptureUsageDescription',
   ]) {
-    exec("plutil", ["-remove", key, plist]);
+    exec('plutil', ['-remove', key, plist])
   }
   write(
-    join(resources, "install-voice.command"),
+    join(resources, 'install-voice.command'),
     [
-      "#!/bin/sh",
-      "set -eu",
+      '#!/bin/sh',
+      'set -eu',
       'dir=$(CDPATH="" cd -- "$(dirname -- "$0")" && pwd)',
-      "export ELECTRON_RUN_AS_NODE=1",
+      'export ELECTRON_RUN_AS_NODE=1',
       'exec "$dir/../MacOS/Electron" "$dir/app/tools/voice-install.mjs" "$@"',
-      "",
-    ].join("\n"),
+      '',
+    ].join('\n'),
     0o755,
-  );
+  )
   // Sign nested native modules before the outer app. No developer identity or notarization is assumed.
-  const sign = ["--force", "--timestamp=none", "--sign", "-"];
-  for (const file of files)
-    if (/\.(node|dylib)$/.test(file))
-      exec("codesign", [...sign, join(app, file)]);
-  exec("codesign", [...sign, "--deep", bundle]);
-  exec("codesign", ["--verify", "--strict", "--deep", bundle]);
-  smoke(join(contents, "MacOS/Electron"), app);
-  const pkg = base + "-mac-arm64.pkg";
-  const components = join(dir, "components.plist");
-  exec("pkgbuild", ["--analyze", "--root", payload, components]);
-  exec("plutil", [
-    "-replace",
-    "0.BundleIsRelocatable",
-    "-bool",
-    "NO",
-    components,
-  ]);
-  exec("pkgbuild", [
-    "--root",
+  const sign = ['--force', '--timestamp=none', '--sign', '-']
+  for (const file of files) if (/\.(node|dylib)$/.test(file)) exec('codesign', [...sign, join(app, file)])
+  exec('codesign', [...sign, '--deep', bundle])
+  exec('codesign', ['--verify', '--strict', '--deep', bundle])
+  smoke(join(contents, 'MacOS/Electron'), app)
+  const pkg = base + '-mac-arm64.pkg'
+  const components = join(dir, 'components.plist')
+  exec('pkgbuild', ['--analyze', '--root', payload, components])
+  exec('plutil', ['-replace', '0.BundleIsRelocatable', '-bool', 'NO', components])
+  exec('pkgbuild', [
+    '--root',
     payload,
-    "--component-plist",
+    '--component-plist',
     components,
-    "--identifier",
+    '--identifier',
     id,
-    "--version",
+    '--version',
     version,
-    "--install-location",
-    "/Applications",
+    '--install-location',
+    '/Applications',
     join(dir, pkg),
-  ]);
-  await deliver(join(dir, pkg), pkg);
-  if (process.env.SKYDIVE_SKIP_DMG === "1") return;
-  const dmg = base + "-mac-arm64.dmg";
-  symlinkSync("/Applications", join(payload, "Applications"));
+  ])
+  await deliver(join(dir, pkg), pkg)
+  if (process.env.SKYDIVE_SKIP_DMG === '1') return
+  const dmg = base + '-mac-arm64.dmg'
+  symlinkSync('/Applications', join(payload, 'Applications'))
   try {
-    exec("hdiutil", [
-      "create",
-      "-volname",
-      "Wingmate",
-      "-srcfolder",
+    exec('hdiutil', [
+      'create',
+      '-volname',
+      'Wingmate',
+      '-srcfolder',
       payload,
-      "-fs",
-      "HFS+",
-      "-format",
-      "UDZO",
+      '-fs',
+      'HFS+',
+      '-format',
+      'UDZO',
       join(dir, dmg),
-    ]);
-    exec("hdiutil", ["verify", join(dir, dmg)]);
+    ])
+    exec('hdiutil', ['verify', join(dir, dmg)])
   } catch (e) {
-    console.warn("PKG built. Optional DMG unavailable: " + e.message);
-    return;
+    console.warn('PKG built. Optional DMG unavailable: ' + e.message)
+    return
   }
-  await deliver(join(dir, dmg), dmg);
+  await deliver(join(dir, dmg), dmg)
 }
 
 function extractElectron(payload) {
-  mkdirSync(payload, { recursive: true });
-  exec("unzip", ["-q", zip, "-d", payload]);
-  unlinkSync(join(payload, "resources/default_app.asar"));
-  const app = join(payload, "resources/app");
-  stageApp(target, app);
-  return app;
+  mkdirSync(payload, { recursive: true })
+  exec('unzip', ['-q', zip, '-d', payload])
+  unlinkSync(join(payload, 'resources/default_app.asar'))
+  const app = join(payload, 'resources/app')
+  stageApp(target, app)
+  return app
 }
 
 // Replace Electron's embedded icon and version strings so Explorer, the taskbar and pins show Wingmate.
 function brandExecutable(file) {
-  const exe = ResEdit.NtExecutable.from(readFileSync(file));
-  const res = ResEdit.NtExecutableResource.from(exe);
-  const [group] = ResEdit.Resource.IconGroupEntry.fromEntries(res.entries);
-  const ico = ResEdit.Data.IconFile.from(readFileSync(icon));
+  const exe = ResEdit.NtExecutable.from(readFileSync(file))
+  const res = ResEdit.NtExecutableResource.from(exe)
+  const [group] = ResEdit.Resource.IconGroupEntry.fromEntries(res.entries)
+  const ico = ResEdit.Data.IconFile.from(readFileSync(icon))
   ResEdit.Resource.IconGroupEntry.replaceIconsForResource(
     res.entries,
     group.id,
     group.lang,
     ico.icons.map((item) => item.data),
-  );
+  )
   for (const info of ResEdit.Resource.VersionInfo.fromEntries(res.entries)) {
-    const [{ lang, codepage }] = info.getAllLanguagesForStringValues();
+    const [{ lang, codepage }] = info.getAllLanguagesForStringValues()
     info.setStringValues(
       { lang, codepage },
       {
-        ProductName: "Wingmate",
-        FileDescription: "Wingmate",
-        InternalName: "Wingmate",
-        OriginalFilename: "Wingmate.exe",
+        ProductName: 'Wingmate',
+        FileDescription: 'Wingmate',
+        InternalName: 'Wingmate',
+        OriginalFilename: 'Wingmate.exe',
       },
-    );
-    info.outputToResourceEntries(res.entries);
+    )
+    info.outputToResourceEntries(res.entries)
   }
-  res.outputResource(exe);
-  writeFileSync(file, Buffer.from(exe.generate()));
+  res.outputResource(exe)
+  writeFileSync(file, Buffer.from(exe.generate()))
 }
 
 async function buildWindows(dir) {
-  const payload = join(dir, "payload");
-  extractElectron(payload);
-  renameSync(join(payload, "electron.exe"), join(payload, "Wingmate.exe"));
-  brandExecutable(join(payload, "Wingmate.exe"));
-  copy(icon, join(dir, "icon.ico"));
-  copy(icon, join(payload, "icon.ico"));
+  const payload = join(dir, 'payload')
+  extractElectron(payload)
+  renameSync(join(payload, 'electron.exe'), join(payload, 'Wingmate.exe'))
+  brandExecutable(join(payload, 'Wingmate.exe'))
+  copy(icon, join(dir, 'icon.ico'))
+  copy(icon, join(payload, 'icon.ico'))
   write(
-    join(payload, "install-voice.cmd"),
+    join(payload, 'install-voice.cmd'),
     [
-      "@echo off",
-      "setlocal",
+      '@echo off',
+      'setlocal',
       'set "ELECTRON_RUN_AS_NODE=1"',
       '"%~dp0Wingmate.exe" "%~dp0resources\\app\\tools\\voice-install.mjs" %*',
-      "if errorlevel 1 (pause & exit /b 1)",
-      "echo Voice model ready. Restart Wingmate.",
-      "pause",
-      "",
-    ].join("\r\n"),
-  );
+      'if errorlevel 1 (pause & exit /b 1)',
+      'echo Voice model ready. Restart Wingmate.',
+      'pause',
+      '',
+    ].join('\r\n'),
+  )
   // Delete exactly the installed files, preserving local settings and any extra files.
-  const commands = [];
+  const commands = []
   function collect(folder) {
     for (const entry of readdirSync(join(payload, folder), {
       withFileTypes: true,
     })) {
-      if (!/^[\w .@+-]+$/.test(entry.name))
-        throw Error("Unexpected payload name: " + entry.name);
-      const path = join(folder, entry.name);
-      if (entry.isDirectory()) collect(path);
-      else if (!entry.isFile())
-        throw Error("Unexpected payload entry: " + path);
+      if (!/^[\w .@+-]+$/.test(entry.name)) throw Error('Unexpected payload name: ' + entry.name)
+      const path = join(folder, entry.name)
+      if (entry.isDirectory()) collect(path)
+      else if (!entry.isFile()) throw Error('Unexpected payload entry: ' + path)
       commands.push(
-        (entry.isDirectory() ? "RMDir" : "Delete") +
-          ' "$INSTDIR\\' +
-          path.replaceAll("/", "\\") +
-          '"',
-      );
+        (entry.isDirectory() ? 'RMDir' : 'Delete') + ' "$INSTDIR\\' + path.replaceAll('/', '\\') + '"',
+      )
     }
   }
-  collect("");
-  write(join(dir, "uninstall-files.nsh"), commands.join("\n") + "\n");
-  copy(join(root, "tools/windows.nsi"), join(dir, "windows.nsi"));
-  exec("makensis", ["-V2", "-DVERSION=" + version, "windows.nsi"], {
+  collect('')
+  write(join(dir, 'uninstall-files.nsh'), commands.join('\n') + '\n')
+  copy(join(root, 'tools/windows.nsi'), join(dir, 'windows.nsi'))
+  exec('makensis', ['-V2', '-DVERSION=' + version, 'windows.nsi'], {
     cwd: dir,
-  });
-  await deliver(join(dir, "Wingmate-x64.exe"), base + "-windows-x64.exe");
+  })
+  await deliver(join(dir, 'Wingmate-x64.exe'), base + '-windows-x64.exe')
 }
 
 async function buildLinux(dir) {
-  const tree = join(dir, "deb");
-  const payload = join(tree, "opt/wingmate");
-  const app = extractElectron(payload);
-  const binary = join(payload, "wingmate");
-  renameSync(join(payload, "electron"), binary);
-  for (const f of [
-    binary,
-    join(payload, "chrome-sandbox"),
-    join(payload, "chrome_crashpad_handler"),
-  ])
-    chmodSync(f, 0o755);
-  smoke(binary, app);
+  const tree = join(dir, 'deb')
+  const payload = join(tree, 'opt/wingmate')
+  const app = extractElectron(payload)
+  const binary = join(payload, 'wingmate')
+  renameSync(join(payload, 'electron'), binary)
+  for (const f of [binary, join(payload, 'chrome-sandbox'), join(payload, 'chrome_crashpad_handler')])
+    chmodSync(f, 0o755)
+  smoke(binary, app)
   write(
-    join(payload, "install-voice"),
+    join(payload, 'install-voice'),
     [
-      "#!/bin/sh",
-      "set -eu",
+      '#!/bin/sh',
+      'set -eu',
       'dir=$(CDPATH="" cd -- "$(dirname -- "$0")" && pwd)',
-      "export ELECTRON_RUN_AS_NODE=1",
+      'export ELECTRON_RUN_AS_NODE=1',
       'exec "$dir/wingmate" "$dir/resources/app/tools/voice-install.mjs" "$@"',
-      "",
-    ].join("\n"),
+      '',
+    ].join('\n'),
     0o755,
-  );
-  mkdirSync(join(tree, "usr/bin"), { recursive: true });
-  symlinkSync("/opt/wingmate/wingmate", join(tree, "usr/bin/wingmate"));
-  copy(icon, join(tree, "usr/share/icons/hicolor/512x512/apps/wingmate.png"));
+  )
+  mkdirSync(join(tree, 'usr/bin'), { recursive: true })
+  symlinkSync('/opt/wingmate/wingmate', join(tree, 'usr/bin/wingmate'))
+  copy(icon, join(tree, 'usr/share/icons/hicolor/512x512/apps/wingmate.png'))
   write(
-    join(tree, "usr/share/applications/wingmate.desktop"),
+    join(tree, 'usr/share/applications/wingmate.desktop'),
     [
-      "[Desktop Entry]",
-      "Version=1.0",
-      "Type=Application",
-      "Name=Wingmate",
-      "Comment=Control your desktop with text and voice",
-      "Exec=/usr/bin/wingmate",
-      "Icon=wingmate",
-      "Terminal=false",
-      "Categories=Utility;Accessibility;",
-      "StartupWMClass=wingmate",
-      "",
-    ].join("\n"),
-  );
+      '[Desktop Entry]',
+      'Version=1.0',
+      'Type=Application',
+      'Name=Wingmate',
+      'Comment=Control your desktop with text and voice',
+      'Exec=/usr/bin/wingmate',
+      'Icon=wingmate',
+      'Terminal=false',
+      'Categories=Utility;Accessibility;',
+      'StartupWMClass=wingmate',
+      '',
+    ].join('\n'),
+  )
   write(
-    join(tree, "DEBIAN/control"),
+    join(tree, 'DEBIAN/control'),
     [
-      "Package: wingmate",
-      "Version: " + version,
-      "Architecture: amd64",
-      "Section: utils",
-      "Priority: optional",
-      "Maintainer: Aadhihub <31073868+Aadhihub@users.noreply.github.com>",
-      "Homepage: https://github.com/Aadhihub/wingmate",
-      "Depends: libc6, libgtk-3-0 | libgtk-3-0t64, libnss3, libx11-6, libxtst6, libxss1, libgbm1, libasound2 | libasound2t64, libatk-bridge2.0-0 | libatk-bridge2.0-0t64, libdrm2, libxkbcommon0, libxcomposite1, libxdamage1, libxfixes3, libxrandr2, libdbus-1-3, libnspr4",
-      "Recommends: tesseract-ocr, tesseract-ocr-eng, curl, bzip2, tar",
-      "Description: Desktop control with local voice and optional model assistance",
-      " Wingmate supports practice, screen annotation, local speech and",
-      " reviewed desktop actions. Desktop control on Linux requires X11.",
-      "",
-    ].join("\n"),
-  );
-  const deb = "wingmate_" + version + "_amd64.deb";
-  exec("dpkg-deb", [
-    "--root-owner-group",
-    "-Zgzip",
-    "-z6",
-    "--build",
-    tree,
-    join(dir, deb),
-  ]);
-  exec("dpkg-deb", ["--info", join(dir, deb)]);
-  await deliver(join(dir, deb), deb);
+      'Package: wingmate',
+      'Version: ' + version,
+      'Architecture: amd64',
+      'Section: utils',
+      'Priority: optional',
+      'Maintainer: Aadhihub <31073868+Aadhihub@users.noreply.github.com>',
+      'Homepage: https://github.com/Aadhihub/wingmate',
+      'Depends: libc6, libgtk-3-0 | libgtk-3-0t64, libnss3, libx11-6, libxtst6, libxss1, libgbm1, libasound2 | libasound2t64, libatk-bridge2.0-0 | libatk-bridge2.0-0t64, libdrm2, libxkbcommon0, libxcomposite1, libxdamage1, libxfixes3, libxrandr2, libdbus-1-3, libnspr4',
+      'Recommends: tesseract-ocr, tesseract-ocr-eng, curl, bzip2, tar',
+      'Description: Desktop control with local voice and optional model assistance',
+      ' Wingmate supports practice, screen annotation, local speech and',
+      ' reviewed desktop actions. Desktop control on Linux requires X11.',
+      '',
+    ].join('\n'),
+  )
+  const deb = 'wingmate_' + version + '_amd64.deb'
+  exec('dpkg-deb', ['--root-owner-group', '-Zgzip', '-z6', '--build', tree, join(dir, deb)])
+  exec('dpkg-deb', ['--info', join(dir, deb)])
+  await deliver(join(dir, deb), deb)
 }
 
-if (flag !== "--check") {
-  mkdirSync(out, { recursive: true });
-  const dir = mkdtempSync(join(tmpdir(), "wingmate-build-"));
+if (flag !== '--check') {
+  mkdirSync(out, { recursive: true })
+  const dir = mkdtempSync(join(tmpdir(), 'wingmate-build-'))
   try {
-    if (mac) await buildMac(dir);
-    else if (win) await buildWindows(dir);
-    else await buildLinux(dir);
+    if (mac) await buildMac(dir)
+    else if (win) await buildWindows(dir)
+    else await buildLinux(dir)
   } finally {
-    rmSync(dir, { recursive: true, force: true });
+    rmSync(dir, { recursive: true, force: true })
   }
 }
