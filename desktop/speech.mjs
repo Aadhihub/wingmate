@@ -7,14 +7,22 @@ import { voiceDraft } from './voice-intent.mjs'
 export const modelName = 'sherpa-onnx-x-asr-160ms-streaming-zipformer-transducer-zh-en-punct-int8-2026-06-05'
 export const modelSha256 = '8a6fca056e1a342546edd78be4d50274e2c01898e7b8ae8fc336f6410319c399'
 export const voiceHome = join(homedir(), '.cache', 'wingmate')
-export const defaultModel = join(voiceHome, modelName)
+export const bilingualModel = join(voiceHome, modelName)
+// English-only streaming model. It transcribes English commands more accurately
+// than the bilingual one, so it is preferred whenever it is installed.
+export const englishModelName = 'sherpa-onnx-streaming-zipformer-en-2023-06-26'
+export const englishModelSha256 = '639e25b578e9e997131402199419c13a941f8e4e198e2da1ce57dbf5cf401282'
+export const englishModel = join(voiceHome, englishModelName)
+export const defaultModel = existsSync(englishModel) ? englishModel : bilingualModel
 
 export function modelFiles(dir = defaultModel) {
   if (!existsSync(dir)) return
   const names = readdirSync(dir)
   const files = { tokens: join(dir, 'tokens.txt') }
   for (const component of ['encoder', 'decoder', 'joiner']) {
-    const match = names.find((s) => s.startsWith(component) && s.endsWith('.onnx'))
+    // Prefer the quantised file when a package ships both.
+    const matches = names.filter((s) => s.startsWith(component) && s.endsWith('.onnx'))
+    const match = matches.find((s) => s.endsWith('.int8.onnx')) ?? matches[0]
     if (!match) return
     files[component] = join(dir, match)
   }
