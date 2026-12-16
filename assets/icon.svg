@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#1b2a6b"/><stop offset=".55" stop-color="#2a3fb8"/><stop offset="1" stop-color="#5a3fd6"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffd166"/><stop offset="1" stop-color="#ff8a3d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".3" cy=".25" r=".8">
+      <stop stop-color="#ffffff" stop-opacity=".22"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="56" y="56" width="912" height="912" rx="224" fill="url(#bg)"/>
+  <rect x="56" y="56" width="912" height="912" rx="224" fill="url(#glow)"/>
+  <!-- wing behind the pointer -->
+  <g fill="url(#wing)" transform="translate(470 400) scale(1.18) translate(-470 -400)">
+    <path d="M470 330C390 250 260 205 150 215C180 270 225 305 275 325C220 335 190 350 165 375C225 400 280 405 330 400C285 425 260 445 240 475C300 490 355 480 400 460C385 490 375 520 372 555C410 545 445 520 470 490Z"/>
+  </g>
+  <!-- pointer -->
+  <path d="M450 230L450 770L580 650L670 840L755 800L665 610L835 600Z" fill="#ffffff" stroke="#1b2a6b" stroke-width="28" stroke-linejoin="round"/>
+</svg>

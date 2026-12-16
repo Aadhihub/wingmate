@@ -1,0 +1,69 @@
+# Your first session with Wingmate
+
+[简体中文](getting-started.zh-CN.md) · [Project home](../README.md)
+
+The [published v0.4.0 installers](packaging.md) open on the practice canvas shown below. To use the new launch screen and execution modes, [run the current source](../README.md#build).
+
+### Quick start in the current desktop build
+
+1. For the entire main display, enter your **DeepSeek API key** on the launch screen. For a smaller capture area, choose **More settings** first, configure the connection there, then use **Select area**. Keep **Single** for direct planning or choose **Dual** to have the same model independently check click locations with the same key. A disagreement or timeout blocks the click. The second request can add latency and cost.
+2. For voice control, select **Download speech pack** once. Audio stays on your computer. You can type without a speech pack.
+3. Open a test page with a visible Search control. Verify the provider and select **Allow screenshots and desktop control** to share your main display. If you chose a smaller region, confirm the selected area in Settings. Focus the test page, press the microphone and say “Scroll down, then mark Search.” A clear first step can run as you finish the request. Check each desktop click before approving. Press **Esc twice within one second** to exit.
+
+**Locate screen controls in advance** is optional. With this enabled, DeepSeek receives a screenshot when the mic opens, even before speech starts.
+
+For an offline exercise, choose **Open practice canvas**. No account, key or desktop permission is required. The standalone HTML supports page exercises only. The following screenshots show the earlier v0.4.0 interface.
+
+![Practice canvas with Moon Beat at the upper right and Set up speech at the bottom](media/start-en.jpg)
+
+## 1. Put on a show
+
+From **Practice canvas**, open **♫ Moon Beat**. Choose a scene and click an example or type a command and press Enter. These exercises use local rules and affect only the practice scene.
+
+| Scene | Try this | Check the result |
+| --- | --- | --- |
+| Music | Enter `Add drums`, `Bring in the bass`, then `Turn on rave mode` | Each switch lights up. Click **Play** if you hear nothing. |
+| Poster | `Make the poster butter yellow, move the date to August 24, and put the ALL NIGHT sticker on the record` | Look for **08.24**. Click **Export** to save an editable `.excalidraw` file for Excalidraw. |
+| Seats | Enter `Two seats near the front`, then `Three seats in row C` | A4 and A5 change to C4, C5 and C6. No purchase takes place. |
+
+[Watch the 13-second recording](moon-beat/one-sentence.mp4?raw=true) · [Download the editable poster](moon-beat/one-sentence.excalidraw)
+
+![Butter yellow poster showing 08.24 and the ALL NIGHT sticker on the record](media/poster-en.jpg)
+
+**Reset** affects the current scene. Click **×** to return. If Moon Beat is missing, open **Settings**, select **Practice canvas** and **Local commands**, turn off **Guide only**, then click **Apply**.
+
+## 2. Add speech if you want it
+
+From the canvas footer, select **Set up speech → Download speech pack**. The app downloads and verifies about 134 MB from GitHub for English and Mandarin. When **Offline speech · Ready** appears, close Settings, return to Music, click the microphone, allow access and say “Bring in the bass.” Click the microphone again to stop listening.
+
+![Download speech pack in Control settings](media/voice-en.jpg)
+
+Skip this step for typing. If the pack is installed, **Settings** shows its status. If the download fails, check access to GitHub, `curl` and `tar` with bzip2 support, then select **Retry download**. [Offline installation](packaging.md#optional-speech-pack)
+
+## 3. Find something in another window
+
+1. Download the [sample field guide](field-guide.html) and open it in a browser on your primary display. In the app, choose **Annotate desktop → Select area**, drag around the page, leave **Guide only** enabled and click **Enable annotations**. Enter `mark 500,500 Center`. The circle should appear in the middle of the selection. Each axis runs from 0 to 1000.
+2. Press **Esc twice within one second** to return. Choose **Control desktop**, select the page area again, choose **Local commands**, turn off **Guide only**, keep click review enabled and select **Enable desktop**.
+3. Click the browser page, then enter `find then type "Sunset Ridge"` in the floating bar. Check the target window and click **Approve** separately for the shortcut and the text. Look for the highlighted name and the **17:40** start time.
+
+A selection limits screenshots and pointer targets. Typing still goes to the focused window. Move the mouse to pause during execution, check the screen and click **Resume**. Click **Cancel** to reject a proposed action. **Stop action** and Esc cancel the task and close the microphone in the current source build. Input already delivered cannot be undone. The waveform also lets you mute at any time. Click **Exit** or double-press Esc to leave desktop control.
+
+## 4. Let a model see the screen
+
+From the practice canvas, choose **Connect model** or **Settings → Model connection**. Enter the key for your chosen image provider. On the new launch screen use **More settings**. Native vision sends screenshots, instructions, transcript fragments and recent actions to the selected endpoint. The microphone stream stays local.
+
+Select **Test connection**. This sends a fixed short text request, saves no key and sends no images or audio. The provider may charge. Select **Use connection**, choose **Practice canvas**, review the disclosure and click **Allow canvas screenshots**. Enter `Circle Favorite` and verify the marked location. For another window, choose **Control desktop → Select area** and check the selected region before sharing.
+
+![Test connection and Use connection buttons in Model connection](media/connection-en.jpg)
+
+The test checks that the service responds. Use the circle task to check its interpretation of the image. Repeated clicks or an unchanged image after an action can stop a task. An animation can also change an image, so check important results yourself.
+
+**Missing small text?** Select a smaller area around it. In [this recording](moon-beat/vision-date.mp4?raw=true), DeepSeek changed 06.14 to 08.24 in Excalidraw after two full-screen trials aimed above the date. Use a copy and check each proposal.
+
+Keys last until you quit unless you select **Remember with system encryption** on a supported device. On Mac, select **Unlock saved connection** on the next launch. Keychain may request access. **Applying a new connection replaces the saved one even if the new one is temporary.** Use **Clear connection** to remove the app’s saved record.
+
+## Troubleshooting
+
+- **Desktop control fails.** On Mac, grant Accessibility in Privacy & Security and Screen Recording for capture. On Windows, start with a non-elevated test window. Linux requires X11, libX11 and libXtst. Use the canvas on Wayland.
+- **Connection fails.** Check network access, credentials, quota and model permissions. Verify any custom base URL before testing. The service at that address receives your key.
+- **Label missing.** Local OCR needs Tesseract and one unique text match. For English and Simplified Chinese, install both language packs and set `SKYDIVE_OCR_LANG=eng+chi_sim` before launch. Browser Find works without OCR.
