@@ -127,7 +127,7 @@ node tools/benchmark-deepseek-input.mjs --env .env --image out/slots.jpg --round
 
 The recorder opens a private workspace with two editable test windows. It enters prompts, handles the approval UI and creates a physical takeover event with xdotool. The app sends the pointer and keyboard events to the form. The script reads the resulting local storage in a fresh profile. The fixtures do not submit anything to an external service.
 
-The [full workshop](https://github.com/Valen-Team/open-skydive/releases/download/v0.3.0/workshop-full.mp4) and [full quote comparison](https://github.com/Valen-Team/open-skydive/releases/download/v0.3.0/quotes-full.mp4) preserve the desktop view. The 1600 × 900 edits use crops from these captures, explanatory text and transition tones. The comparison ends with a short hold on the verified draft. The two previews in the recordings table play at 2×.
+The full workshop and full quote comparison preserve the desktop view. The 1600 × 900 edits use crops from these captures, explanatory text and transition tones. The comparison ends with a short hold on the verified draft. The two previews in the recordings table play at 2×.
 
 The [14-second clip](media/voice-takeover.mp4) at the top of the README is a cut from the full workshop recording. The [recording script](../tools/demo-workflow.mjs) routes synthesized English speech through a virtual microphone, approves the morning slot and enters a title by text. After the attendance changes, a scripted pointer click pauses the pending save. The script checks that no agenda has been saved at that point. The full recording continues with a new time and a separately approved save.
 

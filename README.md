@@ -191,14 +191,14 @@ Keep keys out of version control. The app's own saved connection is stored encry
 
 <table>
   <tr>
-    <td width="50%" valign="top"><a href="https://github.com/Valen-Team/open-skydive/releases/download/v0.3.0/quotes-en.mp4"><img src="docs/media/quotes-en.gif" width="440" alt="Compare quotes across windows"></a><br><a href="https://github.com/Valen-Team/open-skydive/releases/download/v0.3.0/quotes-en.mp4"><strong>▶ Compare quotes across windows · 25 s</strong></a><br>Check four suppliers against a two-day deadline and a $400 limit. The draft shows eight Cedar kits at $45 each plus $27 delivery.</td>
-    <td width="50%" valign="top"><a href="https://github.com/Valen-Team/open-skydive/releases/download/v0.3.0/workshop-en.mp4"><img src="docs/media/workshop-en.gif" width="440" alt="Change a booking before saving"></a><br><a href="https://github.com/Valen-Team/open-skydive/releases/download/v0.3.0/workshop-en.mp4"><strong>▶ Change a booking before saving · 26 s</strong></a><br>A voice selects the morning workshop. Six more people join, so the operator interrupts the save and switches to the 30-seat evening session.</td>
+    <td width="50%" valign="top"><a href="docs/media/quotes-en.gif"><img src="docs/media/quotes-en.gif" width="440" alt="Compare quotes across windows"></a><br><a href="docs/media/quotes-en.gif"><strong>▶ Compare quotes across windows · 25 s</strong></a><br>Check four suppliers against a two-day deadline and a $400 limit. The draft shows eight Cedar kits at $45 each plus $27 delivery.</td>
+    <td width="50%" valign="top"><a href="docs/media/workshop-en.gif"><img src="docs/media/workshop-en.gif" width="440" alt="Change a booking before saving"></a><br><a href="docs/media/workshop-en.gif"><strong>▶ Change a booking before saving · 26 s</strong></a><br>A voice selects the morning workshop. Six more people join, so the operator interrupts the save and switches to the 30-seat evening session.</td>
   </tr>
 </table>
 
 These three recordings use sample data and scripted approvals on an isolated Linux X11 desktop. The first runs Chromium in a separate process on a local page and checks the native Find result and annotation position. The quote task uses OCR and DeepSeek. The booking uses synthetic speech. Both previews in the table play at 2×. Click either for the full clip.
 
-[Browser recorder](tools/demo-native.mjs) · [Full quote desktop](https://github.com/Valen-Team/open-skydive/releases/download/v0.3.0/quotes-full.mp4) · [Full booking desktop](https://github.com/Valen-Team/open-skydive/releases/download/v0.3.0/workshop-full.mp4) · [Verification](docs/testing.md)
+[Browser recorder](tools/demo-native.mjs) · [Verification](docs/testing.md)
 
 <p align="center">
   <a href="docs/moon-beat/moon-beat.mp4?raw=true"><img src="docs/moon-beat/preview.gif" width="672" alt="Switch on Rave by voice, edit a poster in Excalidraw and select three seats together"></a>

@@ -103,14 +103,14 @@ macOS（Apple 芯片）和 Linux 的安装包构建方法见 [打包说明](docs
 
 <table>
   <tr>
-    <td width="50%" valign="top"><a href="https://github.com/Valen-Team/open-skydive/releases/download/v0.3.0/quotes-zh.mp4"><img src="docs/media/quotes-zh.gif" width="440" alt="在两个窗口之间比价填表"></a><br><a href="https://github.com/Valen-Team/open-skydive/releases/download/v0.3.0/quotes-zh.mp4"><strong>▶ 在两个窗口之间比价填表 · 25 秒</strong></a><br>8 套设备，预算 400 美元，两天内到货。核对四家报价，选出含运费 387 美元的 Cedar，填写采购草稿。</td>
-    <td width="50%" valign="top"><a href="https://github.com/Valen-Team/open-skydive/releases/download/v0.3.0/workshop-zh.mp4"><img src="docs/media/workshop-zh.gif" width="440" alt="保存前改主意"></a><br><a href="https://github.com/Valen-Team/open-skydive/releases/download/v0.3.0/workshop-zh.mp4"><strong>▶ 保存前改主意 · 26 秒</strong></a><br>语音选好上午场。临时多出六位参加者，先打断保存，再改到能坐 30 人的晚场。</td>
+    <td width="50%" valign="top"><a href="docs/media/quotes-zh.gif"><img src="docs/media/quotes-zh.gif" width="440" alt="在两个窗口之间比价填表"></a><br><a href="docs/media/quotes-zh.gif"><strong>▶ 在两个窗口之间比价填表 · 25 秒</strong></a><br>8 套设备，预算 400 美元，两天内到货。核对四家报价，选出含运费 387 美元的 Cedar，填写采购草稿。</td>
+    <td width="50%" valign="top"><a href="docs/media/workshop-zh.gif"><img src="docs/media/workshop-zh.gif" width="440" alt="保存前改主意"></a><br><a href="docs/media/workshop-zh.gif"><strong>▶ 保存前改主意 · 26 秒</strong></a><br>语音选好上午场。临时多出六位参加者，先打断保存，再改到能坐 30 人的晚场。</td>
   </tr>
 </table>
 
 以上三段均录自隔离的 Linux X11 桌面，使用示例数据和脚本确认。首段在独立的 Chromium 进程中打开本地网页，验证原生查找结果和圈选位置。比价使用 OCR 和 DeepSeek，改期使用合成语音。表中两段预览为两倍速，点击可看完整视频。
 
-[浏览器录制脚本](tools/demo-native.mjs) · [原始比价录像](https://github.com/Valen-Team/open-skydive/releases/download/v0.3.0/quotes-full.mp4) · [原始改期录像](https://github.com/Valen-Team/open-skydive/releases/download/v0.3.0/workshop-full.mp4) · [核验方法](docs/testing.md)
+[浏览器录制脚本](tools/demo-native.mjs) · [核验方法](docs/testing.md)
 
 <p align="center">
   <a href="docs/moon-beat/moon-beat.mp4?raw=true"><img src="docs/moon-beat/preview.gif" width="672" alt="语音打开电音模式，在 Excalidraw 里改海报，再换成三个连座"></a>
