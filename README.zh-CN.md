@@ -49,6 +49,17 @@
 
 ## 安装
 
+### 下载
+
+请从 [v0.4.0 发布页](https://github.com/Aadhihub/wingmate/releases/tag/v0.4.0) 下载对应系统的安装包，每个文件都附有 `.sha256` 校验文件。
+
+| 平台 | 下载 | 说明 |
+| --- | --- | --- |
+| Windows · x64 | [Wingmate-0.4.0-windows-x64.exe](https://github.com/Aadhihub/wingmate/releases/download/v0.4.0/Wingmate-0.4.0-windows-x64.exe) | 仅为当前用户安装，未签名。已在 Windows 11 上安装并启动。 |
+| Linux · x64（Debian / Ubuntu） | [wingmate_0.4.0_amd64.deb](https://github.com/Aadhihub/wingmate/releases/download/v0.4.0/wingmate_0.4.0_amd64.deb) | 未签名，控制桌面需要 X11。已在容器中构建并检查，尚未在桌面上运行。 |
+| Linux · x64（便携版） | [wingmate-linux-x64.tar.gz](https://github.com/Aadhihub/wingmate/releases/download/v0.4.0/wingmate-linux-x64.tar.gz) | 解压后运行 `./wingmate`。 |
+| macOS · Apple 芯片 | [DMG](https://github.com/Aadhihub/wingmate/releases/download/v0.4.0/Wingmate-0.4.0-mac-arm64.dmg) · [PKG](https://github.com/Aadhihub/wingmate/releases/download/v0.4.0/Wingmate-0.4.0-mac-arm64.pkg) | 由 GitHub Actions 在 Mac 上构建，仅 ad hoc 签名，未公证，尚未在 Mac 上运行。 |
+
 ### Windows（x64）
 
 1. 取得 `Wingmate-0.4.0-windows-x64.exe`，也可按 [从源码运行和构建](#build) 自行构建。

@@ -58,9 +58,20 @@
 | **Disk** | About 400 MB for the app, plus about 134 MB for the optional offline speech pack |
 | **Optional** | [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) on your `PATH` for **Find labels with local OCR** and the DeepSeek Flash text profile |
 
+### Download
+
+Get the installer for your system from the [v0.4.0 release](https://github.com/Aadhihub/wingmate/releases/tag/v0.4.0). Each file has a matching `.sha256` file in the same release.
+
+| Platform | Download | Notes |
+| --- | --- | --- |
+| Windows · x64 | [Wingmate-0.4.0-windows-x64.exe](https://github.com/Aadhihub/wingmate/releases/download/v0.4.0/Wingmate-0.4.0-windows-x64.exe) | Installs for your account only. Unsigned, so SmartScreen warns. Installed and launched on Windows 11. |
+| Linux · x64 (Debian / Ubuntu) | [wingmate_0.4.0_amd64.deb](https://github.com/Aadhihub/wingmate/releases/download/v0.4.0/wingmate_0.4.0_amd64.deb) | Unsigned. Use X11 for desktop control. Built and checked in a container, not yet run on a desktop. |
+| Linux · x64 (portable) | [wingmate-linux-x64.tar.gz](https://github.com/Aadhihub/wingmate/releases/download/v0.4.0/wingmate-linux-x64.tar.gz) | Extract and run `./wingmate`. Same notes as the Debian package. |
+| macOS · Apple silicon | [Wingmate-0.4.0-mac-arm64.dmg](https://github.com/Aadhihub/wingmate/releases/download/v0.4.0/Wingmate-0.4.0-mac-arm64.dmg) · [PKG](https://github.com/Aadhihub/wingmate/releases/download/v0.4.0/Wingmate-0.4.0-mac-arm64.pkg) | Built by GitHub Actions on a Mac runner. Ad hoc signature, no Apple notarization. Not yet run on a Mac. |
+
 ### Windows
 
-1. Get `Wingmate-0.4.0-windows-x64.exe` and its `.sha256` file. To make it yourself, see [Build an installer](#build).
+1. Download `Wingmate-0.4.0-windows-x64.exe` and its `.sha256` file from the table above. To make it yourself, see [Build an installer](#build).
 2. Optional: check the download in PowerShell. Both hashes must match.
    ```powershell
    Get-FileHash .\Wingmate-0.4.0-windows-x64.exe -Algorithm SHA256
@@ -72,11 +83,11 @@
 
 ### macOS (Apple silicon)
 
-Open the DMG and drag Wingmate into Applications, or run the PKG. The app has an ad hoc signature only, so the first launch needs **System Settings → Privacy & Security → Open Anyway**. Grant **Screen Recording**, **Accessibility** and **Microphone** to Wingmate when asked, then restart the app.
+Download the DMG or PKG above. Open the DMG and drag Wingmate into Applications, or run the PKG. The app has an ad hoc signature only, so the first launch needs **System Settings → Privacy & Security → Open Anyway**. Grant **Screen Recording**, **Accessibility** and **Microphone** to Wingmate when asked, then restart the app.
 
 ### Linux (x64)
 
-Install the Debian package with `sudo apt install ./wingmate_0.4.0_amd64.deb`, or extract the portable archive and run `./wingmate`. Use an X11 session for desktop control.
+Download a package above. Install the Debian package with `sudo apt install ./wingmate_0.4.0_amd64.deb`, or extract the portable archive and run `./wingmate`. Use an X11 session for desktop control.
 
 ### Run from source instead
 
